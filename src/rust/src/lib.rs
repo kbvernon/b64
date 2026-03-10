@@ -5,6 +5,7 @@ use base64::{
     read::DecoderReader,
     write::EncoderStringWriter,
 };
+use extendr_api::error::Error as ExtendrError;
 use extendr_api::prelude::*;
 use itertools::{Either, Itertools};
 use std::io::Read;
@@ -169,7 +170,7 @@ fn decode_vectorized_(what: Either<Strings, List>, engine: Robj) -> List {
                 if s.is_na() {
                     ().into_robj()
                 } else {
-                    let to_encode = s.as_str();
+                    let to_encode = s.as_ref();
                     let decoded = eng.decode(to_encode);
                     match decoded {
                         Ok(d) => {
@@ -207,7 +208,11 @@ fn decode_vectorized_(what: Either<Strings, List>, engine: Robj) -> List {
 }
 
 #[extendr]
-fn decode_as_string_(what: String, split: Option<String>, engine: Robj) -> Result<String> {
+fn decode_as_string_(
+    what: String,
+    split: Option<String>,
+    engine: Robj,
+) -> Result<String, ExtendrError> {
     let eng: ExternalPtr<GeneralPurpose> = engine.try_into().unwrap();
     match split {
         Some(sp) => {

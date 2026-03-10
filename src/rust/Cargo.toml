@@ -1,19 +1,24 @@
 [package]
 name = "b64"
-publish = false
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.65.0"
+publish = false
 
 [lib]
-crate-type = ["staticlib"]
+crate-type = ["rlib", "staticlib"]
 name = "b64"
+
+[[bin]]
+name = "document"
+path = "document.rs"
 
 [dependencies]
 base64 = "0.21.7"
-extendr-api = { version = "0.8.1", features = ["either"] }
+extendr-api = { git = "https://github.com/extendr/extendr", version = "0.8.1", features = [
+  "either"
+] }
 itertools = "0.12.0"
-
 
 [profile.release]
 lto = true
